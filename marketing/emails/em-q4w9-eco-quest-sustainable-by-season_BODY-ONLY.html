@@ -1,0 +1,97 @@
+<style>
+@media only screen and (max-width:600px){
+ .px{padding-left:20px!important;padding-right:20px!important}
+ .btn{display:block!important;padding:16px 12px!important}
+ .h1{font-size:25px!important}
+ .bal{font-size:46px!important}
+ .outer{padding:0!important} .wrap{border-radius:0!important;border:0!important}
+}
+</style>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">3 quick questions, up to 400 Mimro Eco Points. Closes Sun, Dec 6 at 11:59 p.m. ET.</div>
+{% assign pts = customer.metafields.eco_quest.points | default: 0 | plus: 0 %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f3f6fa" style="background-color:#f3f6fa;font-family:Figtree,'Helvetica Neue',Helvetica,Arial,sans-serif;"><tr><td class="outer" align="center" style="padding:24px 12px">
+<table class="wrap" role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:22px;overflow:hidden;border:1px solid #e6eef8">
+
+<!-- LOGO -->
+<tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:22px 36px 18px;text-align:center"><a href="https://www.mimro.com"><img src="https://cdn.shopify.com/s/files/1/0734/9187/4030/files/mimro-email-logo.png?v=1792101479" width="120" height="auto" alt="Mimro" style="display:inline-block;border:0;height:auto;color:#020624;font-size:20px;font-weight:800"></a></td></tr>
+
+<!-- HERO: season theme -->
+<tr><td bgcolor="#eaf4fd" style="background-color:#eaf4fd;padding:34px 36px 26px;text-align:center">
+<div style="font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#007ae7">New Eco-Quest &middot; Seasonal Reset</div>
+<div class="h1" style="font-size:32px;line-height:1.15;font-weight:800;color:#020624;margin:12px 0 10px">Sustainable by Season</div>
+<div style="font-size:16px;line-height:1.55;color:#5a5f73;margin:0 auto;max-width:440px">How your everyday habits change throughout the year. Answer 3 quick questions and earn up to <b style="color:#020624">400 Mimro Eco Points</b>.</div>
+</td></tr>
+<tr><td bgcolor="#eaf4fd" style="background-color:#eaf4fd;padding:0 36px 30px;text-align:center">
+<a href="https://www.mimro.com/pages/mimro-eco-rewards#eco-quest"><img src="https://cdn.shopify.com/s/files/1/0734/9187/4030/articles/L_bath_lifestyle_55df0cb7-f301-4deb-a02c-1dea9132b534.jpg?v=1794192261" width="528" alt="Sustainable by Season: the Mimro Seasonal Reset" style="display:block;width:100%;max-width:528px;height:auto;border:0;border-radius:16px;margin:0 auto"></a>
+</td></tr>
+<tr><td bgcolor="#007ae7" style="height:5px;line-height:5px;font-size:0;background-color:#007ae7;background-image:linear-gradient(100deg,#007ae7,#2ad265)">&nbsp;</td></tr>
+
+<!-- GREETING + CTA -->
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:30px 36px 8px">
+<p style="font-size:16px;line-height:1.65;margin:0 0 8px;color:#020624">Hi {{ customer.first_name | default: "there" }},</p>
+<p style="font-size:16px;line-height:1.65;color:#5a5f73;margin:0 0 14px">Our routines shift with the seasons, and so does the waste they create. This week&rsquo;s Eco-Quest is built on the <b style="color:#020624">Seasonal Reset</b>: one routine, one better swap at a time.</p>
+<p style="font-size:15px;line-height:1.6;color:#5a5f73;margin:0 0 20px">The quest closes <b style="color:#020624">Sunday, Dec 6 at 11:59 p.m. ET</b>. A new quest starts Monday, Dec 7.</p>
+<a class="btn" href="https://www.mimro.com/pages/mimro-eco-rewards#eco-quest" style="display:inline-block;background-color:#007ae7;background-image:linear-gradient(100deg,#007ae7,#2ad265);color:#ffffff;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;padding:16px 30px;text-align:center;border-radius:999px">Play Eco-Quest &rarr;</a>
+</td></tr>
+
+<!-- ECO POINTS BALANCE (customers with points) / WELCOME (everyone else) -->
+{% if pts > 0 %}
+{% assign rem = pts | modulo: 500 %}
+{% assign to_next = 500 | minus: rem %}
+{% assign pct = rem | divided_by: 5 %}
+{% assign dollars = pts | divided_by: 100 %}
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:26px 36px 6px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#020624" style="background-color:#020624;background-image:linear-gradient(120deg,#020624,#08126c 60%,#0777ad);border-radius:18px"><tr><td style="padding:26px 24px 24px;text-align:center">
+<div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2ad265">Your Mimro Eco Points</div>
+<div class="bal" style="font-size:56px;line-height:1.05;font-weight:900;letter-spacing:-1px;color:#ffffff;margin:8px 0 2px">{{ pts }}</div>
+<div style="font-size:15px;color:#9fd6f0;font-weight:700">points &middot; worth ${{ dollars }} off</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 8px"><tr><td bgcolor="#1b2a8f" style="background-color:#1b2a8f;border-radius:999px;height:10px;line-height:10px;font-size:0">
+<table role="presentation" width="{{ pct }}%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#2ad265" style="background-color:#2ad265;border-radius:999px;height:10px;line-height:10px;font-size:0">&nbsp;</td></tr></table>
+</td></tr></table>
+<div style="font-size:14px;line-height:1.5;color:#ffffff">{% if to_next == 500 %}You&rsquo;ve reached a <b>$5 reward</b>. Turn it into a code on your points card.{% else %}<b>{{ to_next }} more points</b> to your next $5 reward.{% endif %}</div>
+<a href="https://www.mimro.com/pages/mimro-eco-rewards#eco-points" style="display:inline-block;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border:2px solid #2ad265;border-radius:999px;padding:10px 22px">View my points card</a>
+</td></tr></table>
+</td></tr>
+{% else %}
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:26px 36px 6px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eaf4fd" style="background-color:#eaf4fd;border-radius:18px"><tr><td style="padding:24px 24px;text-align:center">
+<div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#007ae7">First time playing?</div>
+<div style="font-size:24px;line-height:1.25;font-weight:800;color:#020624;margin:8px 0 6px">Get +100 welcome points</div>
+<div style="font-size:15px;line-height:1.55;color:#5a5f73">Play once and your Mimro Eco Points start here. Every 500 points = <b style="color:#020624">$5 off</b> your next order.</div>
+</td></tr></table>
+</td></tr>
+{% endif %}
+
+<!-- QUESTIONS -->
+<tr><td class="px" bgcolor="#f6f9fc" style="padding:26px 36px 20px;background-color:#f6f9fc;border-top:1px solid #e6eef8;border-bottom:1px solid #e6eef8;margin-top:20px">
+<div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#3278b3;margin:0 0 12px">This week&rsquo;s questions</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border:1px solid #e6eef8;border-radius:14px;margin:0 0 10px;background-color:#ffffff"><tr><td style="padding:14px 18px"><div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#3278b3">Question 1 of 3</div><div style="font-size:16px;font-weight:800;line-height:1.4;color:#020624;margin:5px 0 0">What does the article suggest instead of trying to be perfectly sustainable all year?</div></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border:1px solid #e6eef8;border-radius:14px;margin:0 0 10px;background-color:#ffffff"><tr><td style="padding:14px 18px"><div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#3278b3">Question 2 of 3</div><div style="font-size:16px;font-weight:800;line-height:1.4;color:#020624;margin:5px 0 0">In the Seasonal Reset, what makes the difference between a good intention and a habit?</div></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border:1px solid #e6eef8;border-radius:14px;margin:0 0 14px;background-color:#ffffff"><tr><td style="padding:14px 18px"><div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#3278b3">Question 3 of 3</div><div style="font-size:16px;font-weight:800;line-height:1.4;color:#020624;margin:5px 0 0">Which Mimro swap does the article suggest for seasonal messes, so you don&rsquo;t burn through paper towels?</div></td></tr></table>
+<a href="https://www.mimro.com/pages/mimro-eco-rewards#eco-quest" style="font-size:14px;font-weight:800;color:#007ae7;text-decoration:none">Answer on Eco-Quest &rarr;</a>
+</td></tr>
+
+<!-- ARTICLE -->
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:24px 36px 6px">
+<div style="font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#3278b3;margin:0 0 4px">Need a hint?</div>
+<a href="https://www.mimro.com/blogs/news/sustainable-by-season" style="font-size:17px;font-weight:800;line-height:1.35;color:#020624;text-decoration:none">Read this week&rsquo;s article on the Mimro Blog &rarr;</a>
+</td></tr>
+
+<!-- HOW YOU EARN -->
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:20px 36px 6px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td width="40" valign="top" style="font-size:22px;padding:4px 0">&#127942;</td><td style="font-size:15px;line-height:1.6;color:#5a5f73;padding:4px 0"><b style="color:#020624">100 points per correct answer</b>, plus 100 for a perfect score.</td></tr>
+<tr><td width="40" valign="top" style="font-size:22px;padding:8px 0 4px">&#128293;</td><td style="font-size:15px;line-height:1.6;color:#5a5f73;padding:8px 0 4px"><b style="color:#020624">Keep your streak going:</b> perfect weeks in a row add up to +250.</td></tr>
+<tr><td width="40" valign="top" style="font-size:22px;padding:8px 0 4px">&#128184;</td><td style="font-size:15px;line-height:1.6;color:#5a5f73;padding:8px 0 4px"><b style="color:#020624">Spend them:</b> every 500 points = $5 off your next order.</td></tr>
+</table>
+</td></tr>
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:16px 36px 30px">
+<a class="btn" href="https://www.mimro.com/pages/mimro-eco-rewards#eco-quest" style="display:inline-block;background-color:#020624;color:#ffffff;font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;padding:16px 30px;text-align:center;border-radius:999px">Play Now &rarr;</a>
+<p style="font-size:14px;line-height:1.6;margin:16px 0 0;color:#5a5f73">Your points are added within the hour after you play.</p>
+</td></tr>
+
+<!-- FOOTER -->
+<tr><td class="px" bgcolor="#ffffff" style="background-color:#ffffff;padding:22px 36px 30px;border-top:1px solid #e6eef8;text-align:center">
+<p style="font-size:12px;line-height:1.6;margin:0;color:#8a90a2">You&rsquo;re receiving this because you played Mimro Eco-Quest or subscribed to Mimro emails. 100 Mimro Eco Points = $1. Redeem in steps of 500 points ($5) from your points card. Points and codes have no cash value.<br>Mimro &middot; Canada &middot; <a href="https://www.mimro.com/pages/mimro-eco-rewards" style="color:#8a90a2">mimro.com/pages/mimro-eco-rewards</a></p>
+</td></tr>
+</table></td></tr></table>
